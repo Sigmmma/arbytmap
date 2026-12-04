@@ -1778,7 +1778,8 @@ static PyObject *py_dxt_swizzle(PyObject *self, PyObject *args) {
         RELEASE_PY_BUFFER_ARRAY(bufs, i)
         PySys_FormatStdout("Pixel buffers supplied to dds_defs_ext.dxt_swizzle are not the same size.\n");
         return Py_BuildValue("");  // return Py_None while incrementing it
-    } else if (txl_stride * txl_ct_y > bufs[0].len) {
+    } else if (txl_ct_y < 0 || txl_ct_x < 0 || txl_w < 0 || txl_h < 0 ||
+               (double)txl_w * ucc * bufs[0].itemsize * txl_h * txl_ct_x * txl_ct_y > bufs[0].len) {
         RELEASE_PY_BUFFER_ARRAY(bufs, i)
         PySys_FormatStdout("Pixel buffers supplied to dds_defs_ext.dxt_swizzle are smaller than required.\n");
         return Py_BuildValue("");  // return Py_None while incrementing it
